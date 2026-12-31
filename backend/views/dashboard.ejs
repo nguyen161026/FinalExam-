@@ -1,0 +1,6 @@
+<%- include('partials/header',{title:'Tổng quan'}) %>
+<header class="topbar"><div><span class="eyebrow">TRUNG TÂM CHĂM SÓC TRẺ</span><h1>Tổng quan</h1><p>Xin chào <%= user.name %>, chúc bạn một ngày tốt lành.</p></div><span class="pill">● Hệ thống hoạt động</span></header>
+<section class="hero"><div><span class="eyebrow light">DAYCARE MANAGEMENT</span><h2>Chăm sóc tận tâm,<br>kết nối an tâm.</h2><p>Mọi thông tin đón trả trẻ được quản lý tập trung và minh bạch.</p></div><div class="hero-art">🌼<span>🧸</span></div></section>
+<section class="stats"><article class="stat"><span>👧</span><small>Hồ sơ trẻ</small><strong><%= stats.children %></strong></article><article class="stat"><span>🪪</span><small>Đăng ký chờ duyệt</small><strong><%= stats.pending %></strong></article><article class="stat"><span>📒</span><small>Nhật ký sinh hoạt</small><strong><%= stats.logs %></strong></article><article class="stat"><span>🤝</span><small>Lượt bàn giao</small><strong><%= stats.handovers %></strong></article></section>
+<section class="panel"><h3>Truy cập nhanh</h3><div class="quick"><a href="/children">👧 Quản lý hồ sơ trẻ</a><a href="/authorizations">🪪 Quản lý người đón</a><a href="/daily-logs">📒 Theo dõi nhật ký</a><a href="/handovers">🤝 Theo dõi bàn giao</a></div></section>
+<%- include('partials/footer') %>

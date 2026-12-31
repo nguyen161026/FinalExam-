@@ -1,0 +1,16 @@
+<%- include('partials/header',{title}) %>
+<header class="topbar"><div><span class="eyebrow">QUẢN LÝ DAYCARE</span><h1><%= title %></h1><p>Dữ liệu được phân quyền theo tài khoản đang đăng nhập.</p></div><span class="pill"><%= data.length %> bản ghi</span></header>
+<section class="panel"><div class="table-wrap"><table><thead><tr>
+<% if(kind==='children'){ %><th>Họ tên trẻ</th><th>Ngày sinh</th><th>Lớp</th><th>Phụ huynh</th><th>Trạng thái</th>
+<% } else if(kind==='authorizations'){ %><th>Người đón</th><th>Trẻ</th><th>Quan hệ</th><th>Điện thoại</th><th>Trạng thái</th>
+<% } else if(kind==='logs'){ %><th>Ngày</th><th>Trẻ</th><th>Bữa ăn</th><th>Giấc ngủ</th><th>Sức khỏe</th>
+<% } else { %><th>Thời gian</th><th>Trẻ</th><th>Loại</th><th>Nhân viên</th><th>Xác nhận</th><% } %>
+</tr></thead><tbody>
+<% if(!data.length){ %><tr><td colspan="5" class="empty">Chưa có dữ liệu.</td></tr><% } %>
+<% data.forEach(item=>{ %><tr>
+<% if(kind==='children'){ %><td><b><%= item.fullName %></b></td><td><%= new Date(item.dateOfBirth).toLocaleDateString('vi-VN') %></td><td><%= item.className %></td><td><%= (item.parentIds||[]).map(x=>x.name).join(', ') %></td><td><span class="status"><%= item.active?'Đang học':'Ngừng học' %></span></td>
+<% } else if(kind==='authorizations'){ %><td><b><%= item.fullName %></b></td><td><%= item.childId?.fullName||'—' %></td><td><%= item.relationship %></td><td><%= item.phone %></td><td><span class="status <%= item.status %>"><%= item.status %></span></td>
+<% } else if(kind==='logs'){ %><td><%= new Date(item.date).toLocaleDateString('vi-VN') %></td><td><%= item.childId?.fullName||'—' %></td><td><%= item.meals||'—' %></td><td><%= item.nap||'—' %></td><td><%= item.health||'—' %></td>
+<% } else { %><td><%= new Date(item.occurredAt).toLocaleString('vi-VN') %></td><td><%= item.childId?.fullName||'—' %></td><td><%= item.direction==='pickup'?'Đón trẻ':'Trả trẻ' %></td><td><%= item.staffId?.name||'—' %></td><td><%= item.parentConfirmedAt?'Đã xác nhận':'Chưa xác nhận' %></td><% } %>
+</tr><% }) %></tbody></table></div><p class="hint">Tạo, sửa và xóa dữ liệu nghiệp vụ được thực hiện qua REST API (có thể dùng Postman hoặc ứng dụng Android). Trang web này cung cấp dashboard và màn hình quản lý/xem dữ liệu.</p></section>
+<%- include('partials/footer') %>

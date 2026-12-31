@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><%= title || 'DAYCARE' %> | DAYCARE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+
+        <a class="brand" href="/">🌱 DAYCARE</a>
+
+        <div class="userbox">
+            <b><%= user.name %></b>
+            <small><%= user.role %></small>
+        </div>
+
+        <nav>
+            <a class="<%= active==='dashboard'?'active':'' %>" href="/">Tổng quan</a>
+            <a class="<%= active==='children'?'active':'' %>" href="/children">Hồ sơ trẻ</a>
+            <a class="<%= active==='authorizations'?'active':'' %>" href="/authorizations">Người được phép đón</a>
+            <a class="<%= active==='daily-logs'?'active':'' %>" href="/daily-logs">Nhật ký sinh hoạt</a>
+            <a class="<%= active==='handovers'?'active':'' %>" href="/handovers">Bàn giao</a>
+        </nav>
+
+        <!-- NÚT MỞ TRANG TẢI ỨNG DỤNG -->
+        <a href="/tai-app.html"
+           style="display:block;margin:16px 0;padding:14px;text-align:center;background:#e2f2e8;color:#123c31;border-radius:10px;text-decoration:none;font-weight:600;">
+            📱 Tải ứng dụng Android
+        </a>
+
+        <form method="post" action="/logout">
+            <button class="logout">Đăng xuất</button>
+        </form>
+
+    </aside>
+
+    <main class="main">

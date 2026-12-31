@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tải ứng dụng | DAYCARE</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#123c32;font-family:Arial,sans-serif;color:#18352f}
+    .card{width:min(340px,86vw);margin:20px 0;padding:32px 24px;background:#fff;border-radius:24px;border-top:12px solid #ffc94a;text-align:center}
+    #qr{width:220px;margin:20px auto}
+    .btn{display:block;padding:14px;border-radius:12px;background:#23745d;color:#fff;font-weight:700;text-decoration:none}
+    .back{display:inline-block;margin-top:18px;color:#23745d}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>🌱 DAYCARE</h1>
+    <p>Quét mã bằng điện thoại để tải ứng dụng</p>
+    <div id="qr"></div>
+    <a class="btn" href="/downloads/daycare.apk" download="DAYCARE.apk">Tải ứng dụng</a>
+    <a class="back" href="/">Quay lại</a>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const IP = "192.168.1.10"; // ĐỔI thành IPv4 của máy bạn
+    const host = location.hostname === "localhost" ? IP + ":" + location.port : location.host;
+    new QRCode(document.getElementById("qr"), {
+      text: location.protocol + "//" + host + "/downloads/daycare.apk",
+      width: 220,
+      height: 220
+    });
+  </script>
+</body>
+</html>

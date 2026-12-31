@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đăng nhập | DAYCARE</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-page">
+  <form class="login-card" method="post" action="/login">
+    <div class="login-logo">🌱</div>
+    <h1>DAYCARE</h1>
+    <p>Hệ thống quản lý đón – trả trẻ</p>
+
+    <% if(error){ %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <label>Email</label>
+    <input name="email" type="email" required placeholder="email@example.com">
+
+    <label>Mật khẩu</label>
+    <input name="password" type="password" required minlength="6" placeholder="••••••••">
+
+    <button class="primary full">Đăng nhập</button>
+
+    <p style="text-align:center">
+      <a href="/register">Chưa có tài khoản? Đăng ký</a>
+    </p>
+
+    <small>Tài khoản demo xem trong README.md</small>
+  </form>
+</body>
+</html>
