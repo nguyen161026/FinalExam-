@@ -17,16 +17,17 @@
     <h1>🌱 DAYCARE</h1>
     <p>Quét mã bằng điện thoại để tải ứng dụng</p>
     <div id="qr"></div>
-    <a class="btn" href="/downloads/daycare.apk" download="DAYCARE.apk">Tải ứng dụng</a>
+    <a class="btn" id="btnTai">Tải ứng dụng</a>
     <a class="back" href="/">Quay lại</a>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
-    const IP = "192.168.1.10"; // ĐỔI thành IPv4 của máy bạn
-    const host = location.hostname === "localhost" ? IP + ":" + location.port : location.host;
+    const APK_URL = "https://github.com/nguyen161026/FinalExam-/releases/latest/download/daycare.apk";
+
+    document.getElementById("btnTai").href = APK_URL;
     new QRCode(document.getElementById("qr"), {
-      text: location.protocol + "//" + host + "/downloads/daycare.apk",
+      text: APK_URL,
       width: 220,
       height: 220
     });
